@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Racha de Domingo - Controle de Estatísticas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* VARIÁVEIS GLOBAIS */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --dark: #2c3e50;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-light: #888888;
+            --border-color: #e0e0e0;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --hover-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            
+            /* Font sizes escaláveis */
+            --fs-xs: 0.75rem;    /* 12px */
+            --fs-sm: 0.875rem;   /* 14px */
+            --fs-base: 1rem;     /* 16px */
+            --fs-md: 1.125rem;   /* 18px */
+            --fs-lg: 1.25rem;    /* 20px */
+            --fs-xl: 1.5rem;     /* 24px */
+            --fs-2xl: 1.75rem;   /* 28px */
+            --fs-3xl: 2rem;      /* 32px */
+            
+            /* Espaçamentos responsivos */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            
+            /* Breakpoints */
+            --mobile: 480px;
+            --tablet: 768px;
+            --laptop: 1024px;
+            --desktop: 1200px;
+            --widescreen: 1440px;
+        }
+        
+        /* RESET E ESTILOS BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: var(--text-primary);
+            background-color: #f8fafc;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* TIPOGRAFIA RESPONSIVA */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+            color: var(--primary);
+        }
+        
+        h1 { font-size: var(--fs-2xl); }
+        h2 { font-size: var(--fs-xl); }
+        h3 { font-size: var(--fs-lg); }
+        h4 { font-size: var(--fs-md); }
+        
+        p {
+            font-size: var(--fs-base);
+            margin-bottom: var(--space-md);
+            color: var(--text-secondary);
+        }
+        
+        small {
+            font-size: var(--fs-sm);
+            color: var(--text-light);
+        }
+        
+        /* CONTAINER RESPONSIVO */
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+                padding: 0 var(--space-lg);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 960px;
+                padding: 0 var(--space-xl);
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+        
+        @media (min-width: 1440px) {
+            .container {
+                max-width: 1320px;
+            }
+        }
+        
+        /* MODAL DE LOGIN RESPONSIVO */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: var(--space-md);
+        }
+        
+        .login-box {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        @media (max-width: 480px) {
+            .login-box {
+                padding: var(--space-lg);
+                max-width: 100%;
+            }
+        }
+        
+        .login-input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: var(--space-lg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: var(--fs-base);
+            transition: all 0.2s ease;
+        }
+        
+        .login-input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        /* HEADER RESPONSIVO */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: var(--space-lg) 0;
+            margin-bottom: var(--space-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-md);
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .header-container {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        
+        .logo i {
+            font-size: var(--fs-2xl);
+            color: var(--accent);
+        }
+        
+        .logo-text h1 {
+            color: white;
+            font-size: var(--fs-xl);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .logo-text .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--fs-sm);
+        }
+        
+        /* CONTROLES DE ACESSO RESPONSIVOS */
+        .admin-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        @media (min-width: 768px) {
+            .admin-controls {
+                flex-wrap: nowrap;
+            }
+        }
+        
+        .admin-info {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: var(--fs-sm);
+            white-space: nowrap;
+        }
+        
+        /* AVISO DE ACESSO */
+        .access-notice {
+            background: #fff3cd;
+            color: #856404;
+            padding: var(--space-md);
+            margin-bottom: var(--space-lg);
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            font-size: var(--fs-base);
+            display: none;
+        }
+        
+        /* DASHBOARD DE ESTATÍSTICAS RESPONSIVO */
+        .stats-intro {
+            background-color: white;
+            padding: var(--space-xl);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+        
+        @media (max-width: 480px) {
+            .stats-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: var(--space-lg);
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .stat-card i {
+            font-size: var(--fs-2xl);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .stat-card h4 {
+            font-size: var(--fs-sm);
+            color: var(--text-light);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .stat-value {
+            font-size: var(--fs-xl);
+            font-weight: 700;
+        }
+        
+        /* SEÇÕES RESPONSIVAS */
+        .section-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-2xl);
+        }
+        
+        @media (min-width: 1024px) {
+            .section-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .section:hover {
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .section-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+        
+        @media (min-width: 480px) {
+            .section-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+        
+        .section-header h3 {
+            color: white;
+            font-size: var(--fs-lg);
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .access-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: var(--fs-xs);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+        
+        .player-count {
+            background-color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: var(--fs-xs);
+        }
+        
+        /* TABELAS RESPONSIVAS */
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .stats-table {
+            width: 100%;
+            min-width: 500px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .stats-table th {
+            background-color: var(--light);
+            color: var(--dark);
+            font-weight: 600;
+            padding: var(--space-md);
+            text-align: left;
+            border-bottom: 2px solid var(--border-color);
+            font-size: var(--fs-sm);
+            white-space: nowrap;
+        }
+        
+        .stats-table td {
+            padding: var(--space-md);
+            border-bottom: 1px solid var(--border-color);
+            font-size: var(--fs-base);
+        }
+        
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .stats-table tr:hover {
+            background-color: rgba(236, 240, 241, 0.3);
+        }
+        
+        /* ESTILOS PARA VISUALIZAÇÃO PÚBLICA */
+        .public-view .stat-value {
+            font-weight: 600;
+            padding: 6px 0;
+            display: inline-block;
+            min-width: 40px;
+            font-size: var(--fs-base);
+        }
+        
+        /* ESTILOS PARA EDIÇÃO (ADMIN) */
+        .admin-edit .stats-input {
+            width: 70px;
+            padding: 8px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            font-size: var(--fs-base);
+            transition: all 0.2s ease;
+        }
+        
+        .admin-edit .stats-input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .admin-edit .player-name-input {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: var(--fs-base);
+            transition: all 0.2s ease;
+        }
+        
+        .admin-edit .player-name-input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        /* CORES DAS ESTATÍSTICAS */
+        .goals { color: #e74c3c; }
+        .wins { color: #27ae60; }
+        .championships { color: #f39c12; }
+        .goalkeeper-wins { color: #3498db; }
+        
+        /* BOTÕES RESPONSIVOS */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            justify-content: center;
+            margin: var(--space-2xl) 0;
+        }
+        
+        @media (max-width: 480px) {
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: var(--fs-base);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            text-decoration: none;
+            white-space: nowrap;
+            min-height: 48px;
+        }
+        
+        .btn i {
+            font-size: var(--fs-md);
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-1px);
+        }
+        
+        .btn-save {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background-color: #27ae60;
+            transform: translateY(-1px);
+        }
+        
+        .btn-edit {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-edit:hover {
+            background-color: #e67e22;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d5dbdb;
+            transform: translateY(-1px);
+        }
+        
+        .btn-danger {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+            transform: translateY(-1px);
+        }
+        
+        /* FOOTER RESPONSIVO */
+        footer {
+            text-align: center;
+            padding: var(--space-xl) 0;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-color);
+            font-size: var(--fs-sm);
+            margin-top: var(--space-xl);
+        }
+        
+        /* DESTAQUES E ANIMAÇÕES */
+        .highlight {
+            animation: highlight-fade 1s ease;
+        }
+        
+        @keyframes highlight-fade {
+            0% { background-color: #fff9c4; }
+            100% { background-color: transparent; }
+        }
+        
+        .top-player {
+            position: relative;
+        }
+        
+        .top-player::after {
+            content: "👑";
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: var(--fs-base);
+        }
+        
+        /* MODAIS RESPONSIVOS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-md);
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: var(--space-xl);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        @media (max-width: 480px) {
+            .modal-content {
+                padding: var(--space-lg);
+                max-width: 100%;
+            }
+        }
+        
+        /* AJUSTES ESPECÍFICOS PARA DISPOSITIVOS MÓVEIS */
+        @media (max-width: 767px) {
+            h1 { font-size: var(--fs-xl); }
+            h2 { font-size: var(--fs-lg); }
+            h3 { font-size: var(--fs-md); }
+            
+            .stats-intro,
+            .section {
+                padding: var(--space-lg);
+            }
+            
+            .stat-card {
+                padding: var(--space-md);
+            }
+            
+            .stat-value {
+                font-size: var(--fs-lg);
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: var(--fs-sm);
+            }
+        }
+        
+        /* AJUSTES PARA TABLETS */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .section-header {
+                padding: var(--space-md);
+            }
+            
+            .stats-table th,
+            .stats-table td {
+                padding: var(--space-sm) var(--space-md);
+            }
+        }
+        
+        /* UTILITÁRIOS */
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: var(--space-sm); }
+        .mt-2 { margin-top: var(--space-md); }
+        .mt-3 { margin-top: var(--space-lg); }
+        .mt-4 { margin-top: var(--space-xl); }
+        .mb-1 { margin-bottom: var(--space-sm); }
+        .mb-2 { margin-bottom: var(--space-md); }
+        .mb-3 { margin-bottom: var(--space-lg); }
+        .mb-4 { margin-bottom: var(--space-xl); }
+        .d-none { display: none !important; }
+        .d-flex { display: flex !important; }
+        .d-block { display: block !important; }
+        
+        /* SCROLLBAR PERSONALIZADA */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body>
+    <!-- MODAL DE LOGIN -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <h2><i class="fas fa-lock"></i> Acesso Administrativo</h2>
+            <p class="mb-3">Digite a senha para acessar o painel de controle</p>
+            
+            <div>
+                <input type="password" id="adminPassword" class="login-input" placeholder="Digite a senha de administrador">
+                <button class="btn btn-primary w-100" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+                <div class="login-error mt-2" id="loginError" style="display: none; color: var(--accent);">
+                    <i class="fas fa-exclamation-circle"></i> Senha incorreta!
+                </div>
+            </div>
+            
+            <div class="mt-4 pt-3" style="border-top: 1px solid var(--border-color);">
+                <p class="mb-2" style="font-size: var(--fs-sm); color: var(--text-light);">
+                    <i class="fas fa-info-circle"></i> Para visualização pública apenas:
+                </p>
+                <button class="btn btn-secondary w-100" id="publicAccessBtn">
+                    <i class="fas fa-eye"></i> Acessar como Visitante
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div id="mainContent" style="display: none;">
+        <header>
+            <div class="container">
+                <div class="header-container">
+                    <div class="logo">
+                        <i class="fas fa-futbol"></i>
+                        <div class="logo-text">
+                            <h1>Racha de Domingo</h1>
+                            <p class="subtitle">Controle de Estatísticas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-controls d-none" id="adminControls">
+                        <div class="admin-info">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Modo Administrador</span>
+                        </div>
+                        <button class="btn btn-danger" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </button>
+                    </div>
+                    
+                    <div class="admin-controls" id="publicControls">
+                        <div class="admin-info">
+                            <i class="fas fa-eye"></i>
+                            <span>Modo Visualização</span>
+                        </div>
+                        <button class="btn btn-primary" id="adminLoginBtn">
+                            <i class="fas fa-lock"></i> Admin
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container">
+            <!-- AVISO DE ACESSO ADMIN -->
+            <div class="access-notice" id="accessNotice">
+                <i class="fas fa-info-circle"></i>
+                <strong>Modo Administrador Ativo:</strong> Você pode editar todas as estatísticas.
+            </div>
+            
+            <!-- DASHBOARD DE ESTATÍSTICAS -->
+            <div class="stats-intro">
+                <h2 class="text-center"><i class="fas fa-chart-line"></i> Dashboard de Estatísticas</h2>
+                <p class="text-center">Controle os números de gols, vitórias e títulos de cada jogador, além das vitórias de cada partida dos goleiros.</p>
+                
+                <div class="stats-summary">
+                    <div class="stat-card goals-bg">
+                        <i class="fas fa-futbol" style="color: #e74c3c;"></i>
+                        <h4>Total de Gols</h4>
+                        <div class="stat-value" id="total-goals">0</div>
+                    </div>
+                    <div class="stat-card wins-bg">
+                        <i class="fas fa-flag-checkered" style="color: #27ae60;"></i>
+                        <h4>Total de Vitórias</h4>
+                        <div class="stat-value" id="total-wins">0</div>
+                    </div>
+                    <div class="stat-card champions-bg">
+                        <i class="fas fa-trophy" style="color: #f39c12;"></i>
+                        <h4>Títulos Conquistados</h4>
+                        <div class="stat-value" id="total-championships">0</div>
+                    </div>
+                    <div class="stat-card goalies-bg">
+                        <i class="fas fa-tshirt" style="color: #3498db;"></i>
+                        <h4>Vitórias de Goleiros</h4>
+                        <div class="stat-value" id="total-goalie-wins">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÕES PRINCIPAIS -->
+            <div class="section-container">
+                <!-- JOGADORES -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-users"></i> Estatísticas dos Jogadores</h3>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="access-badge" id="playerAccessBadge">
+                                <i class="fas fa-eye"></i> Somente Leitura
+                            </span>
+                            <span class="player-count">50 Jogadores</span>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="stats-table">
+                            <thead>
+                                <tr>
+                                    <th>Jogador</th>
+                                    <th>Gols</th>
+                                    <th>Vitórias</th>
+                                    <th>Títulos</th>
+                                </tr>
+                            </thead>
+                            <tbody id="players-table">
+                                <!-- Dados carregados via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- GOLEIROS -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-user-shield"></i> Vitórias dos Goleiros</h3>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="access-badge" id="goalieAccessBadge">
+                                <i class="fas fa-eye"></i> Somente Leitura
+                            </span>
+                            <span class="player-count">6 Goleiros</span>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="stats-table">
+                            <thead>
+                                <tr>
+                                    <th>Goleiro</th>
+                                    <th>Vitórias</th>
+                                    <th>Partidas</th>
+                                    <th>% Vitórias</th>
+                                </tr>
+                            </thead>
+                            <tbody id="goalies-table">
+                                <!-- Dados carregados via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- BOTÕES DE AÇÃO (APENAS ADMIN) -->
+            <div class="action-buttons d-none" id="adminActionButtons">
+                <button class="btn btn-save" id="saveData">
+                    <i class="fas fa-save"></i> Salvar Dados
+                </button>
+                <button class="btn btn-primary" id="updateStats">
+                    <i class="fas fa-sync-alt"></i> Atualizar Ranking
+                </button>
+                <button class="btn btn-edit" id="addPlayer">
+                    <i class="fas fa-user-plus"></i> Adicionar Jogador
+                </button>
+            </div>
+            
+            <!-- AVISO PARA VISITANTES -->
+            <div class="action-buttons" id="publicActionButtons">
+                <div class="text-center" style="color: var(--text-secondary); padding: var(--space-lg);">
+                    <i class="fas fa-info-circle" style="font-size: var(--fs-xl); margin-bottom: var(--space-md);"></i>
+                    <p>Você está em modo de visualização. Para editar estatísticas, faça login como administrador.</p>
+                    <button class="btn btn-primary mt-3" id="requestAccessBtn">
+                        <i class="fas fa-lock"></i> Solicitar Acesso Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <footer>
+            <div class="container">
+                <p>Racha de Domingo &copy; 2023 - Sistema de Controle de Estatísticas</p>
+                <p id="footerAccessInfo">Modo: Visualização Pública | Acesso: Somente leitura</p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- MODAL ADICIONAR JOGADOR -->
+    <div class="modal" id="addPlayerModal">
+        <div class="modal-content">
+            <h3><i class="fas fa-user-plus"></i> Adicionar Novo Jogador</h3>
+            <form id="addPlayerForm">
+                <div class="mb-3">
+                    <label for="playerName" style="display: block; margin-bottom: var(--space-sm); font-weight: 600;">Nome do Jogador:</label>
+                    <input type="text" id="playerName" class="login-input" required>
+                </div>
+                <div class="mb-3">
+                    <label for="playerType" style="display: block; margin-bottom: var(--space-sm); font-weight: 600;">Tipo de Jogador:</label>
+                    <select id="playerType" class="login-input">
+                        <option value="player">Jogador de Campo</option>
+                        <option value="goalkeeper">Goleiro</option>
+                    </select>
+                </div>
+                <div class="modal-buttons d-flex justify-content-end gap-2">
+                    <button type="button" class="btn btn-secondary" id="cancelAdd">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Adicionar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURAÇÃO
+        const ADMIN_PASSWORD = "rachadomingo2023"; // ALTERE ESTA SENHA!
+        let isAdmin = false;
+        let players = [];
+        let goalkeepers = [];
+        
+        // INICIALIZAR DADOS
+        function initializeData() {
+            // Gerar dados para 50 jogadores
+            for (let i = 1; i <= 50; i++) {
+                players.push({
+                    id: i,
+                    name: `Jogador ${i}`,
+                    goals: Math.floor(Math.random() * 50),
+                    wins: Math.floor(Math.random() * 30),
+                    championships: Math.floor(Math.random() * 5)
+                });
+            }
+            
+            // Gerar dados para 6 goleiros
+            const goalieNames = ['Carlos', 'Pedro', 'Marcos', 'Rafael', 'Lucas', 'Fernando'];
+            for (let i = 0; i < 6; i++) {
+                const wins = Math.floor(Math.random() * 20);
+                const matches = wins + Math.floor(Math.random() * 15);
+                const winPercentage = matches > 0 ? Math.round((wins / matches) * 100) : 0;
+                
+                goalkeepers.push({
+                    id: i + 100,
+                    name: goalieNames[i],
+                    wins: wins,
+                    matches: matches,
+                    winPercentage: winPercentage
+                });
+            }
+            
+            loadSavedData();
+        }
+        
+        // LOGIN
+        function login(password) {
+            if (password === ADMIN_PASSWORD) {
+                isAdmin = true;
+                document.getElementById('loginError').style.display = 'none';
+                document.getElementById('loginModal').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                setupAdminMode();
+                return true;
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminPassword').focus();
+                return false;
+            }
+        }
+        
+        // MODO ADMINISTRADOR
+        function setupAdminMode() {
+            document.getElementById('adminControls').classList.remove('d-none');
+            document.getElementById('adminControls').classList.add('d-flex');
+            document.getElementById('publicControls').classList.add('d-none');
+            document.getElementById('accessNotice').style.display = 'block';
+            document.getElementById('adminActionButtons').classList.remove('d-none');
+            document.getElementById('adminActionButtons').classList.add('d-flex');
+            document.getElementById('publicActionButtons').classList.add('d-none');
+            
+            // Atualizar badges
+            document.getElementById('playerAccessBadge').innerHTML = '<i class="fas fa-edit"></i> Modo Edição';
+            document.getElementById('goalieAccessBadge').innerHTML = '<i class="fas fa-edit"></i> Modo Edição';
+            
+            // Atualizar footer
+            document.getElementById('footerAccessInfo').textContent = 'Modo: Administrador | Acesso: Edição completa';
+            document.getElementById('footerAccessInfo').style.color = '#27ae60';
+            document.getElementById('footerAccessInfo').style.fontWeight = '600';
+            
+            renderPlayersTable(true);
+            renderGoaliesTable(true);
+        }
+        
+        // MODO PÚBLICO
+        function setupPublicMode() {
+            isAdmin = false;
+            
+            document.getElementById('adminControls').classList.add('d-none');
+            document.getElementById('publicControls').classList.remove('d-none');
+            document.getElementById('accessNotice').style.display = 'none';
+            document.getElementById('adminActionButtons').classList.add('d-none');
+            document.getElementById('publicActionButtons').classList.remove('d-none');
+            
+            // Atualizar badges
+            document.getElementById('playerAccessBadge').innerHTML = '<i class="fas fa-eye"></i> Somente Leitura';
+            document.getElementById('goalieAccessBadge').innerHTML = '<i class="fas fa-eye"></i> Somente Leitura';
+            
+            // Atualizar footer
+            document.getElementById('footerAccessInfo').textContent = 'Modo: Visualização Pública | Acesso: Somente leitura';
+            document.getElementById('footerAccessInfo').style.color = '';
+            document.getElementById('footerAccessInfo').style.fontWeight = '';
+            
+            renderPlayersTable(false);
+            renderGoaliesTable(false);
+        }
+        
+        // RENDERIZAR JOGADORES
+        function renderPlayersTable(editable = false) {
+            const table = document.getElementById('players-table');
+            table.innerHTML = '';
+            
+            // Ordenar por gols
+            const sortedPlayers = [...players].sort((a, b) => b.goals - a.goals);
+            
+            sortedPlayers.forEach((player, index) => {
+                const row = document.createElement('tr');
+                if (index === 0) row.classList.add('top-player');
+                
+                if (editable) {
+                    row.innerHTML = `
+                        <td>
+                            <input type="text" class="player-name-input" data-id="${player.id}" value="${player.name}" style="min-width: 120px;">
+                        </td>
+                        <td>
+                            <input type="number" class="stats-input goals" data-id="${player.id}" data-type="goals" value="${player.goals}" min="0">
+                        </td>
+                        <td>
+                            <input type="number" class="stats-input wins" data-id="${player.id}" data-type="wins" value="${player.wins}" min="0">
+                        </td>
+                        <td>
+                            <input type="number" class="stats-input championships" data-id="${player.id}" data-type="championships" value="${player.championships}" min="0">
+                        </td>
+                    `;
+                } else {
+                    row.innerHTML = `
+                        <td class="player-name">${player.name}</td>
+                        <td><span class="stat-value goals">${player.goals}</span></td>
+                        <td><span class="stat-value wins">${player.wins}</span></td>
+                        <td><span class="stat-value championships">${player.championships}</span></td>
+                    `;
+                }
+                
+                table.appendChild(row);
+            });
+            
+            updateTotalStats();
+        }
+        
+        // RENDERIZAR GOLEIROS
+        function renderGoaliesTable(editable = false) {
+            const table = document.getElementById('goalies-table');
+            table.innerHTML = '';
+            
+            // Ordenar por porcentagem
+            const sortedGoalies = [...goalkeepers].sort((a, b) => b.winPercentage - a.winPercentage);
+            
+            sortedGoalies.forEach((goalie, index) => {
+                const row = document.createElement('tr');
+                if (index === 0) row.classList.add('top-player');
+                
+                if (editable) {
+                    row.innerHTML = `
+                        <td>
+                            <input type="text" class="player-name-input" data-id="${goalie.id}" value="${goalie.name}" style="min-width: 120px;">
+                        </td>
+                        <td>
+                            <input type="number" class="stats-input goalkeeper-wins" data-id="${goalie.id}" data-type="goalie-wins" value="${goalie.wins}" min="0">
+                        </td>
+                        <td>
+                            <input type="number" class="stats-input" data-id="${goalie.id}" data-type="goalie-matches" value="${goalie.matches}" min="0">
+                        </td>
+                        <td><span class="goalkeeper-wins">${goalie.winPercentage}%</span></td>
+                    `;
+                } else {
+                    row.innerHTML = `
+                        <td class="player-name">${goalie.name}</td>
+                        <td><span class="stat-value goalkeeper-wins">${goalie.wins}</span></td>
+                        <td><span class="stat-value">${goalie.matches}</span></td>
+                        <td><span class="goalkeeper-wins">${goalie.winPercentage}%</span></td>
+                    `;
+                }
+                
+                table.appendChild(row);
+            });
+            
+            updateTotalStats();
+        }
+        
+        // ATUALIZAR ESTATÍSTICAS TOTAIS
+        function updateTotalStats() {
+            const totalGoals = players.reduce((sum, p) => sum + p.goals, 0);
+            const totalWins = players.reduce((sum, p) => sum + p.wins, 0);
+            const totalChampionships = players.reduce((sum, p) => sum + p.championships, 0);
+            const totalGoalieWins = goalkeepers.reduce((sum, g) => sum + g.wins, 0);
+            
+            document.getElementById('total-goals').textContent = totalGoals;
+            document.getElementById('total-wins').textContent = totalWins;
+            document.getElementById('total-championships').textContent = totalChampionships;
+            document.getElementById('total-goalie-wins').textContent = totalGoalieWins;
+        }
+        
+        // ATUALIZAR DADOS
+        function updatePlayerData(id, type, value) {
+            if (!isAdmin) return;
+            
+            const player = players.find(p => p.id == id);
+            if (player) {
+                player[type] = parseInt(value) || 0;
+                
+                // Destacar linha
+                const rows = document.querySelectorAll('#players-table tr');
+                rows.forEach(row => {
+                    if (row.querySelector(`[data-id="${id}"]`)) {
+                        row.classList.add('highlight');
+                        setTimeout(() => row.classList.remove('highlight'), 1000);
+                    }
+                });
+                
+                updateTotalStats();
+            }
+        }
+        
+        function updateGoalieData(id, type, value) {
+            if (!isAdmin) return;
+            
+            const goalie = goalkeepers.find(g => g.id == id);
+            if (goalie) {
+                const intValue = parseInt(value) || 0;
+                
+                if (type === 'goalie-wins') goalie.wins = intValue;
+                else if (type === 'goalie-matches') goalie.matches = intValue;
+                
+                // Recalcular porcentagem
+                goalie.winPercentage = goalie.matches > 0 ? Math.round((goalie.wins / goalie.matches) * 100) : 0;
+                
+                // Destacar linha
+                const rows = document.querySelectorAll('#goalies-table tr');
+                rows.forEach(row => {
+                    if (row.querySelector(`[data-id="${id}"]`)) {
+                        row.classList.add('highlight');
+                        setTimeout(() => row.classList.remove('highlight'), 1000);
+                    }
+                });
+                
+                renderGoaliesTable(true);
+                updateTotalStats();
+            }
+        }
+        
+        function updatePlayerName(id, name) {
+            if (!isAdmin) return;
+            
+            const player = players.find(p => p.id == id);
+            if (player) {
+                player.name = name;
+                return;
+            }
+            
+            const goalie = goalkeepers.find(g => g.id == id);
+            if (goalie) goalie.name = name;
+        }
+        
+        // SALVAR DADOS
+        function saveData() {
+            if (!isAdmin) {
+                alert('Apenas administradores podem salvar dados.');
+                return;
+            }
+            
+            const data = {
+                players: players,
+                goalkeepers: goalkeepers,
+                lastUpdated: new Date().toISOString()
+            };
+            
+            localStorage.setItem('racha-de-domingo-data', JSON.stringify(data));
+            
+            // Feedback visual
+            const btn = document.getElementById('saveData');
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Salvo!';
+            btn.style.backgroundColor = '#27ae60';
+            
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.style.backgroundColor = '';
+            }, 2000);
+        }
+        
+        // CARREGAR DADOS
+        function loadSavedData() {
+            const saved = localStorage.getItem('racha-de-domingo-data');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    players = data.players || players;
+                    goalkeepers = data.goalkeepers || goalkeepers;
+                } catch (e) {
+                    console.error('Erro ao carregar dados:', e);
+                }
+            }
+        }
+        
+        // ADICIONAR JOGADOR
+        function addNewPlayer(name, type) {
+            if (!isAdmin) {
+                alert('Apenas administradores podem adicionar jogadores.');
+                return;
+            }
+            
+            if (type === 'player') {
+                const newId = players.length > 0 ? Math.max(...players.map(p => p.id)) + 1 : 1;
+                players.push({
+                    id: newId,
+                    name: name,
+                    goals: 0,
+                    wins: 0,
+                    championships: 0
+                });
+                renderPlayersTable(true);
+                document.querySelectorAll('.player-count')[0].textContent = `${players.length} Jogadores`;
+            } else {
+                const newId = goalkeepers.length > 0 ? Math.max(...goalkeepers.map(g => g.id)) + 1 : 100;
+                goalkeepers.push({
+                    id: newId,
+                    name: name,
+                    wins: 0,
+                    matches: 0,
+                    winPercentage: 0
+                });
+                renderGoaliesTable(true);
+                document.querySelectorAll('.player-count')[1].textContent = `${goalkeepers.length} Goleiros`;
+            }
+        }
+        
+        // EVENT LISTENERS
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+            
+            // Login
+            document.getElementById('loginBtn').addEventListener('click', () => {
+                const password = document.getElementById('adminPassword').value;
+                login(password);
+            });
+            
+            document.getElementById('adminPassword').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const password = document.getElementById('adminPassword').value;
+                    login(password);
+                }
+            });
+            
+            // Acesso público
+            document.getElementById('publicAccessBtn').addEventListener('click', () => {
+                document.getElementById('loginModal').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                setupPublicMode();
+            });
+            
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                if (confirm('Deseja sair do modo administrador?')) {
+                    setupPublicMode();
+                }
+            });
+            
+            // Login pelo header
+            document.getElementById('adminLoginBtn').addEventListener('click', () => {
+                document.getElementById('loginModal').style.display = 'flex';
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminPassword').focus();
+            });
+            
+            // Solicitar acesso
+            document.getElementById('requestAccessBtn').addEventListener('click', () => {
+                alert('Entre em contato com o administrador do Racha de Domingo para obter acesso.');
+            });
+            
+            // Atualizar dados em tempo real
+            document.addEventListener('input', (e) => {
+                if (!isAdmin) return;
+                
+                if (e.target.classList.contains('stats-input')) {
+                    const id = e.target.getAttribute('data-id');
+                    const type = e.target.getAttribute('data-type');
+                    const value = e.target.value;
+                    
+                    if (type === 'goals' || type === 'wins' || type === 'championships') {
+                        updatePlayerData(id, type, value);
+                    } else if (type === 'goalie-wins' || type === 'goalie-matches') {
+                        updateGoalieData(id, type, value);
+                    }
+                }
+                
+                if (e.target.classList.contains('player-name-input')) {
+                    const id = e.target.getAttribute('data-id');
+                    const name = e.target.value;
+                    updatePlayerName(id, name);
+                }
+            });
+            
+            // Botões de ação
+            document.getElementById('updateStats').addEventListener('click', () => {
+                if (isAdmin) {
+                    renderPlayersTable(true);
+                    renderGoaliesTable(true);
+                } else {
+                    renderPlayersTable(false);
+                    renderGoaliesTable(false);
+                }
+                
+                const btn = document.getElementById('updateStats');
+                const original = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Atualizado!';
+                btn.style.backgroundColor = '#27ae60';
+                
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.style.backgroundColor = '';
+                }, 2000);
+            });
+            
+            document.getElementById('saveData').addEventListener('click', saveData);
+            
+            // Modal adicionar jogador
+            const addPlayerModal = document.getElementById('addPlayerModal');
+            const addPlayerForm = document.getElementById('addPlayerForm');
+            
+            document.getElementById('addPlayer').addEventListener('click', () => {
+                if (!isAdmin) {
+                    alert('Apenas administradores podem adicionar jogadores.');
+                    return;
+                }
+                addPlayerModal.style.display = 'flex';
+                document.getElementById('playerName').focus();
+            });
+            
+            document.getElementById('cancelAdd').addEventListener('click', () => {
+                addPlayerModal.style.display = 'none';
+                addPlayerForm.reset();
+            });
+            
+            addPlayerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('playerName').value.trim();
+                const type = document.getElementById('playerType').value;
+                
+                if (name) {
+                    addNewPlayer(name, type);
+                    addPlayerModal.style.display = 'none';
+                    addPlayerForm.reset();
+                    alert(`${name} adicionado como ${type === 'player' ? 'jogador' : 'goleiro'}!`);
+                }
+            });
+            
+            // Fechar modal ao clicar fora
+            window.addEventListener('click', (e) => {
+                if (e.target === addPlayerModal) {
+                    addPlayerModal.style.display = 'none';
+                    addPlayerForm.reset();
+                }
+            });
+        });
+        
+        // INSTRUÇÕES PARA O ADMIN
+        console.log('=== SISTEMA RACHA DE DOMINGO ===');
+        console.log('Senha admin padrão: ' + ADMIN_PASSWORD);
+        console.log('Altere a senha na linha 817 do código.');
+        console.log('================================');
+    </script>
+</body>
+</html>
